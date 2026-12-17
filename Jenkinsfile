@@ -23,11 +23,18 @@ pipeline {
                 sh 'npm run build'
             }
         }
+
+        stage('Deploy to Nginx') {
+            steps {
+                echo 'Deploying React application to Nginx'
+                sh 'rsync -av --delete dist/ /var/www/simple-wen-app-for-deploy/'
+            }
+        }
     }
 
     post {
         success {
-            echo 'React application build successful!'
+            echo 'React application deployed successfully!'
         }
 
         failure {
